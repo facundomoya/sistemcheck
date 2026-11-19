@@ -169,12 +169,12 @@ GET    /swagger/v1/swagger.json   → OpenAPI document
 ```
 GET    /                          → Evaluation form (requires login)
 POST   /                          → Evaluate a CUIT/CUIL
-GET    /Historial                 → Query history (requires login)
-GET    /Cuenta/Registrarse        → Registration form
-POST   /Cuenta/Registrarse        → Create an account
-GET    /Cuenta/Ingresar           → Login form
-POST   /Cuenta/Ingresar           → Log in
-POST   /Cuenta/Salir              → Log out
+GET    /historial                 → Query history (requires login)
+GET    /cuenta/registrarse        → Registration form
+POST   /cuenta/registrarse        → Create an account
+GET    /cuenta/ingresar           → Login form
+POST   /cuenta/ingresar           → Log in
+POST   /cuenta/salir              → Log out
 ```
 
 ## Getting Started

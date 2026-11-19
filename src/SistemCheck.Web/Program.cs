@@ -23,6 +23,9 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AllowAnonymousToPage("/Cuenta/Registrarse");
     options.Conventions.AllowAnonymousToPage("/Error");
 });
+// Las rutas de Razor Pages salen de los nombres de archivo (Historial.cshtml → /Historial).
+// Así los enlaces se generan en minúscula; las rutas igual no distinguen mayúsculas.
+builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -67,7 +70,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options => options.LoginPath = "/Cuenta/Ingresar");
+    .AddCookie(options => options.LoginPath = "/cuenta/ingresar");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySQL(builder.Configuration.GetConnectionString("Default")!));
